@@ -16,6 +16,14 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+- **skin-care-quiz** (React + Vite, previewPath: `/`): Web app ôn tập chăm sóc da
+  - 60 câu hỏi từ đề cương chăm sóc da
+  - Chế độ Ôn Tập: học từng câu, xem đáp án ngay, lưu tiến trình localStorage
+  - Chế độ Thi Thử: câu hỏi xáo trộn, nộp bài cuối, lưu localStorage
+  - Trang kết quả dạng ô lưới, bấm xem chi tiết từng câu
+
 ## Key Commands
 
 - `pnpm run typecheck` — full typecheck across all packages
