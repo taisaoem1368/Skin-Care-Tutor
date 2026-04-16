@@ -136,7 +136,7 @@ export default function ExamScreen({
         <div className="question-text">{currentQ.question}</div>
       </div>
 
-      <div className="options-list">
+      <div className="options-list options-stretch">
         {currentQ.options.map((opt, i) => {
           const isSelected = selectedAnswer === i;
           return (

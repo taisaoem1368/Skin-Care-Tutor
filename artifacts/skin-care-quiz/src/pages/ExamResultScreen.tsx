@@ -47,7 +47,7 @@ export default function ExamResultScreen({
           <div className="question-text">{q.question}</div>
         </div>
 
-        <div className="options-list">
+        <div className="options-list options-stretch">
           {q.options.map((opt, i) => {
             let cls = "option-default";
             if (i === q.correctIndex) cls = "option-correct";
@@ -61,7 +61,7 @@ export default function ExamResultScreen({
           })}
         </div>
 
-        <div className="result-detail-info">
+        <div className="bottom-action">
           {isCorrect ? (
             <div className="result-tag correct-tag">Bạn đã trả lời đúng</div>
           ) : (
@@ -116,44 +116,46 @@ export default function ExamResultScreen({
         </button>
       </div>
 
-      <div className="result-summary">
-        <div className={`result-circle ${percent >= 70 ? "circle-pass" : "circle-fail"}`}>
-          <div className="result-circle-inner">
-            <span className="result-score">{correctCount}/{state.questionOrder.length}</span>
-            <span className="result-score-label">{percent}%</span>
+      <div className="screen-scroll-body">
+        <div className="result-summary">
+          <div className={`result-circle ${percent >= 70 ? "circle-pass" : "circle-fail"}`}>
+            <div className="result-circle-inner">
+              <span className="result-score">{correctCount}/{state.questionOrder.length}</span>
+              <span className="result-score-label">{percent}%</span>
+            </div>
+          </div>
+          <div className={`result-verdict ${percent >= 70 ? "verdict-pass" : "verdict-fail"}`}>
+            {percent >= 70 ? "Đạt yêu cầu" : "Cần ôn thêm"}
+          </div>
+          <div className="result-stats">
+            <div className="stat-item stat-correct">
+              <span className="stat-num">{correctCount}</span>
+              <span className="stat-name">Câu đúng</span>
+            </div>
+            <div className="stat-divider" />
+            <div className="stat-item stat-wrong">
+              <span className="stat-num">{wrongCount}</span>
+              <span className="stat-name">Câu sai</span>
+            </div>
           </div>
         </div>
-        <div className={`result-verdict ${percent >= 70 ? "verdict-pass" : "verdict-fail"}`}>
-          {percent >= 70 ? "Đạt yêu cầu" : "Cần ôn thêm"}
-        </div>
-        <div className="result-stats">
-          <div className="stat-item stat-correct">
-            <span className="stat-num">{correctCount}</span>
-            <span className="stat-name">Câu đúng</span>
-          </div>
-          <div className="stat-divider" />
-          <div className="stat-item stat-wrong">
-            <span className="stat-num">{wrongCount}</span>
-            <span className="stat-name">Câu sai</span>
-          </div>
-        </div>
-      </div>
 
-      <div className="result-grid-title">Bấm vào ô để xem chi tiết</div>
+        <div className="result-grid-title">Bấm vào ô để xem chi tiết</div>
 
-      <div className="result-grid">
-        {state.questionOrder.map((qIdx, i) => {
-          const isCorrect = state.answers[i] === questions[qIdx].correctIndex;
-          return (
-            <button
-              key={i}
-              className={`result-cell ${isCorrect ? "cell-correct" : "cell-wrong"}`}
-              onClick={() => setDetailIndex(i)}
-            >
-              {i + 1}
-            </button>
-          );
-        })}
+        <div className="result-grid">
+          {state.questionOrder.map((qIdx, i) => {
+            const isCorrect = state.answers[i] === questions[qIdx].correctIndex;
+            return (
+              <button
+                key={i}
+                className={`result-cell ${isCorrect ? "cell-correct" : "cell-wrong"}`}
+                onClick={() => setDetailIndex(i)}
+              >
+                {i + 1}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );
