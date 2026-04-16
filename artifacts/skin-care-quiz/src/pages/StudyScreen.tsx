@@ -34,6 +34,7 @@ export default function StudyScreen({
   }
 
   function handleNext() {
+    if (!state.showResult) return;
     if (state.currentIndex >= totalQ - 1) {
       onUpdateState({ ...state, completed: true, showResult: false });
       onShowResults();
@@ -80,6 +81,8 @@ export default function StudyScreen({
     );
   }
 
+  const isLast = state.currentIndex >= totalQ - 1;
+
   return (
     <div className="screen">
       <div className="top-bar">
@@ -111,7 +114,7 @@ export default function StudyScreen({
         <div className="question-text">{currentQ.question}</div>
       </div>
 
-      <div className="options-list">
+      <div className="options-list options-stretch">
         {currentQ.options.map((opt, i) => (
           <button
             key={i}
@@ -128,17 +131,19 @@ export default function StudyScreen({
         ))}
       </div>
 
-      {state.showResult && (
-        <div className="bottom-action">
-          <button className="btn-next" onClick={handleNext}>
-            {state.currentIndex >= totalQ - 1 ? "Xem kết quả" : "Tiếp tục"}
-          </button>
-        </div>
-      )}
-
-      {!state.showResult && selectedAnswer === null && (
-        <div className="hint-text">Chọn một đáp án để tiếp tục</div>
-      )}
+      <div className="bottom-action">
+        <button
+          className={`btn-next ${!state.showResult ? "btn-next-disabled" : ""}`}
+          onClick={handleNext}
+          disabled={!state.showResult}
+        >
+          {!state.showResult
+            ? "Chọn một đáp án"
+            : isLast
+            ? "Xem kết quả"
+            : "Tiếp tục"}
+        </button>
+      </div>
     </div>
   );
 }
